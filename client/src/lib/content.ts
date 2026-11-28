@@ -10,6 +10,8 @@
  * footnote before this page goes live. See `STATS_FOOTNOTE`.
  */
 
+import { VERTICALS } from "@/lib/verticals";
+
 export const STATS_FOOTNOTE =
   "Market figures cite Mordor Intelligence (India Last Mile Delivery Market, Aug 2026) and BikeWo strategic estimates. They are not current BikeWo operating results.";
 
@@ -20,21 +22,15 @@ export const HERO = {
   lede: "Building the energy and mobility infrastructure that moves India — and scales globally.",
   primaryCta: { label: "Explore Ecosystem", href: "#ecosystem" },
   secondaryCta: { label: "About us", href: "/about" },
-  marquee: [
-    "Logistics",
-    "Asset Leasing",
-    "Energy Infrastructure",
-    "Lifecycle Services",
-    "Global Sourcing",
-  ],
+  marquee: VERTICALS.map((v) => v.name),
 };
 
 /* --------------------------------------------------- 5.2 BikeWo at a Glance */
 
 export const GLANCE = {
   badge: "About us",
-  lead: "BikeWo aims to own and operate the fullstack infrastructure enabling electric mobility at scale",
-  rest: "across vehicles, energy, financing support, lifecycle services and intelligence. Logistics is our core. EMI is our differentiator.",
+  lead: "BikeWo is building an integrated electric mobility ecosystem",
+  rest: "through logistics, asset solutions, energy infrastructure, specialised electrification and technology.",
   cta: { label: "Read more about us", href: "/about" },
   image: {
     src: "/assets/hf_20260806_145122_f7847d04-e4a6-488e-9f6b-3d0507bdc52a.png",
@@ -42,18 +38,18 @@ export const GLANCE = {
   },
   stats: [
     {
-      value: 5,
-      suffix: "",
-      label: "EMI platform layers",
+      value: 3500,
+      suffix: "+",
+      label: "Drivers in our network",
       detail:
-        "Mobility assets, energy, financing support, lifecycle services and fleet intelligence.",
+        "A growing driver network across EV logistics operations.",
     },
     {
-      value: 2500,
-      suffix: "–3,000 Cr",
-      label: "SOM estimate",
+      value: 5,
+      suffix: "",
+      label: "Business verticals",
       detail:
-        "BikeWo estimate of serviceable obtainable market in tech-enabled last mile.",
+        "EV logistics, asset leasing, energy infrastructure, niche electrification and mobility technology.",
     },
     {
       value: 12.7,
@@ -63,11 +59,11 @@ export const GLANCE = {
         "India last-mile delivery market growth outlook (Mordor Intelligence).",
     },
     {
-      value: 14.3,
-      suffix: "%",
-      label: "Same-day delivery CAGR",
+      value: 2500,
+      suffix: "–3,000 Cr",
+      label: "SOM estimate",
       detail:
-        "Through 2031 — demand that needs reliable, asset-light EV capacity.",
+        "BikeWo estimate of serviceable obtainable market in tech-enabled last mile.",
     },
   ],
 };
@@ -84,93 +80,32 @@ export type EcosystemNode = {
   angle: number;
 };
 
-export const ECOSYSTEM: EcosystemNode[] = [
-  {
-    id: "distribution",
-    title: "Logistics",
-    short: "Vehicles",
-    detail:
-      "Vehicle sourcing and distribution through PositiEV — a technology-led EV channel for dealers and fleets.",
-    href: "/businesses/mobility-distribution",
-    angle: 0,
-  },
-  {
-    id: "leasing",
-    title: "Mobility Asset Leasing",
-    short: "Leasing",
-    detail:
-      "Flexible asset leasing that turns vehicle ownership into managed, on-demand fleet capacity.",
-    href: "/businesses/mobility-asset-leasing",
-    angle: 72,
-  },
-  {
-    id: "energy",
-    title: "Energy Infrastructure",
-    short: "Charging",
-    detail:
-      "Charging and battery swapping infrastructure that keeps electric fleets energised and available.",
-    href: "/businesses/energy-infrastructure",
-    angle: 144,
-  },
-  {
-    id: "lifecycle",
-    title: "Lifecycle Services",
-    short: "Service",
-    detail:
-      "Through Enlite EV Care — maintenance, spare parts, roadside assistance and battery care for uptime.",
-    href: "/businesses/lifecycle-services",
-    angle: 216,
-  },
-  {
-    id: "sourcing",
-    title: "Global Sourcing",
-    short: "Supply",
-    detail:
-      "Global partnerships and supply-chain capability that support quality, scale and cost leadership.",
-    href: "/businesses/global-sourcing-supply-chain",
-    angle: 288,
-  },
-];
+const ECOSYSTEM_SHORT: Record<string, string> = {
+  "ev-logistics": "Logistics",
+  "strategic-asset-leasing": "Leasing",
+  "energy-infrastructure": "Energy",
+  "niche-electrification": "Electrification",
+  "mobility-technology": "Technology",
+};
+
+export const ECOSYSTEM: EcosystemNode[] = VERTICALS.map((v, i) => ({
+  id: v.slug,
+  title: v.name,
+  short: ECOSYSTEM_SHORT[v.slug],
+  detail: v.blurb,
+  href: v.href,
+  angle: i * 72,
+}));
 
 /* ------------------------------------------------- 5.4 Business Divisions */
 
-export const DIVISIONS = [
-  {
-    index: "01",
-    title: "Logistics",
-    copy: "Vehicle sourcing and distribution through PositiEV — India’s technology-led EV channel network.",
-    image: "/assets/hf_20260806_143951_30c91bb1-6891-40a3-8985-0e68a4501e54.png",
-    href: "/businesses/mobility-distribution",
-  },
-  {
-    index: "02",
-    title: "Mobility Asset Leasing",
-    copy: "Flexible leasing that turns ownership into managed, on-demand fleet capacity for logistics operators.",
-    image: "/assets/hf_20260806_145122_f7847d04-e4a6-488e-9f6b-3d0507bdc52a.png",
-    href: "/businesses/mobility-asset-leasing",
-  },
-  {
-    index: "03",
-    title: "Energy Infrastructure",
-    copy: "Charging and battery swapping infrastructure that keeps electric fleets energised and available.",
-    image: "/assets/hf_20260806_143952_059129b3-b95c-4bc3-b79f-2067db331c84.png",
-    href: "/businesses/energy-infrastructure",
-  },
-  {
-    index: "04",
-    title: "Lifecycle Services",
-    copy: "Through Enlite EV Care — maintenance, spare parts, roadside assistance and battery care.",
-    image: "/assets/hf_20260806_145121_57e54b4f-5e29-4c50-9620-8bbfdc06eac5.png",
-    href: "/businesses/lifecycle-services",
-  },
-  {
-    index: "05",
-    title: "Global Sourcing & Supply Chain",
-    copy: "Global partnerships and supply-chain capability that support quality, scale and cost leadership.",
-    image: "/assets/div-sourcing.png",
-    href: "/businesses/global-sourcing-supply-chain",
-  },
-];
+export const DIVISIONS = VERTICALS.map((v) => ({
+  index: v.index,
+  title: v.name,
+  copy: v.blurb,
+  image: v.image,
+  href: v.href,
+}));
 
 /* ------------------------------------------------------- 5.5 Subsidiaries */
 

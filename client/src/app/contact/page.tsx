@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: entry?.title ?? "Contact",
   description:
     entry?.blurb ??
-    "Connect with BikeWo for energy & mobility solutions — distribution, leasing, charging, lifecycle services and intelligence.",
+    "Connect with BikeWo for energy & mobility solutions — EV logistics, asset leasing, energy infrastructure, niche electrification and mobility technology.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: `${entry?.title ?? "Contact"} — ${SITE.name}`,

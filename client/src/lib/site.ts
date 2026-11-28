@@ -33,7 +33,7 @@ export const SITE = {
   phoneTel: "+917672007000",
   locale: "en_IN",
   description:
-    "Seamless Energy. Smarter Mobility. BikeWo Green Tech Limited builds Energy & Mobility Infrastructure (EMI) — vehicles, energy, financing support, lifecycle services and intelligence — for electric last-mile logistics in India.",
+    "Seamless Energy. Smarter Mobility. BikeWo Green Tech Limited is building an integrated electric mobility ecosystem through EV logistics, strategic asset leasing, energy infrastructure, niche electrification projects and mobility technology.",
   keywords: [
     "BikeWo",
     "BikeWo Green Tech Limited",
@@ -42,6 +42,9 @@ export const SITE = {
     "Energy & Mobility Infrastructure",
     "EMI",
     "EV logistics India",
+    "strategic asset leasing",
+    "niche electrification projects",
+    "mobility technology",
     "last-mile logistics",
     "last-mile delivery India",
     "electric mobility India",
@@ -88,38 +91,37 @@ export const NAV: NavNode[] = [
     title: "Businesses",
     href: "/businesses",
     blurb:
-      "One EMI operating model — source, distribute, enable, charge, service and connect.",
+      "Five integrated businesses — logistics, asset solutions, energy infrastructure, specialised electrification and technology.",
     children: [
       {
-        title: "Logistics",
-        href: "https://positievmobility.com/",
-        external: true,
+        title: "EV Logistics",
+        href: "/businesses/ev-logistics",
         blurb:
-          "Vehicle sourcing and distribution through PositiEV — India’s technology-led EV channel.",
+          "A scalable electric logistics ecosystem for last-mile and commercial transportation.",
       },
       {
-        title: "Mobility Asset Leasing",
-        href: "/businesses/mobility-asset-leasing",
+        title: "Strategic Asset Leasing",
+        href: "/businesses/strategic-asset-leasing",
         blurb:
-          "Flexible leasing that turns ownership into managed, on-demand fleet capacity.",
+          "Structured leasing and deployment that improve access to electric vehicles.",
       },
       {
         title: "Energy Infrastructure",
         href: "/businesses/energy-infrastructure",
         blurb:
-          "Charging and battery swapping that keep electric fleets energised and available.",
+          "Charging infrastructure and energy solutions for EV fleets.",
       },
       {
-        title: "Lifecycle Services",
-        href: "/businesses/lifecycle-services",
+        title: "Niche Electrification Projects",
+        href: "/businesses/niche-electrification",
         blurb:
-          "Through Enlite EV Care — maintenance, spare parts, roadside assistance and battery care.",
+          "Specialised electrification across mobility, industrial and commercial applications.",
       },
       {
-        title: "Global Sourcing & Supply Chain",
-        href: "/businesses/global-sourcing-supply-chain",
+        title: "Mobility Technology",
+        href: "/businesses/mobility-technology",
         blurb:
-          "Global partnerships and supply-chain capability for quality, scale and cost leadership.",
+          "Digital platforms, fleet management and data-driven insights for EV operations.",
       },
     ],
   },
@@ -189,7 +191,7 @@ export const NAV: NavNode[] = [
     title: "Contact",
     href: "/contact",
     blurb:
-      "Talk to the team behind distribution, leasing, energy, service or sourcing.",
+      "Talk to the team behind logistics, asset leasing, energy infrastructure, niche electrification or mobility technology.",
   },
 ];
 

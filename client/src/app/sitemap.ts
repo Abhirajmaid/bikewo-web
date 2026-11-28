@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
+import { VERTICALS } from "@/lib/verticals";
 
 /**
  * Only list URLs meant to be indexed.
@@ -34,6 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...VERTICALS.map((v) => ({
+      url: `${SITE.url}${v.href}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     {
       url: `${SITE.url}/media`,
       lastModified: now,

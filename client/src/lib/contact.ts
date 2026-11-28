@@ -56,7 +56,7 @@ export const CONTACT_HELP = [
   {
     id: "pricing",
     title: "Pricing & Plans",
-    href: "/businesses/mobility-asset-leasing",
+    href: "/businesses/strategic-asset-leasing",
     area: "pricing",
     variant: "darkTile" as const,
     icon: "bolt" as const,
@@ -64,7 +64,7 @@ export const CONTACT_HELP = [
   {
     id: "maintenance",
     title: "Maintenance",
-    href: "/businesses/lifecycle-services",
+    href: "/subsidiaries/enlite-ev-care",
     area: "maintenance",
     variant: "image" as const,
     image: "/assets/hf_20260806_143951_b9e268b4-988c-4f03-8c76-7fddced07800.png",
@@ -73,7 +73,7 @@ export const CONTACT_HELP = [
   {
     id: "technology",
     title: "Technology",
-    href: "/coming-soon",
+    href: "/businesses/mobility-technology",
     area: "technology",
     variant: "darkTile" as const,
     icon: "monitor" as const,
@@ -90,7 +90,7 @@ export const CONTACT_HELP = [
   {
     id: "fleet",
     title: "Fleet Leasing",
-    href: "/businesses/mobility-asset-leasing",
+    href: "/businesses/strategic-asset-leasing",
     area: "fleet",
     variant: "image" as const,
     image: "/assets/hf_20260806_143952_059129b3-b95c-4bc3-b79f-2067db331c84.png",

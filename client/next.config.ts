@@ -13,6 +13,31 @@ const nextConfig: NextConfig = {
     // Headroom for any proxied multipart bodies; CMS uploads use signed PUT.
     proxyClientMaxBodySize: "22mb",
   },
+  // Retired business pages: keep old links, bookmarks and search results working.
+  async redirects() {
+    return [
+      {
+        source: "/businesses/mobility-asset-leasing",
+        destination: "/businesses/strategic-asset-leasing",
+        permanent: true,
+      },
+      {
+        source: "/businesses/mobility-distribution",
+        destination: "/businesses/ev-logistics",
+        permanent: true,
+      },
+      {
+        source: "/businesses/lifecycle-services",
+        destination: "/subsidiaries/enlite-ev-care",
+        permanent: true,
+      },
+      {
+        source: "/businesses/global-sourcing-supply-chain",
+        destination: "/businesses",
+        permanent: true,
+      },
+    ];
+  },
   // Pretty public PDF URLs → Railway media proxy (not real WordPress).
   async rewrites() {
     return [

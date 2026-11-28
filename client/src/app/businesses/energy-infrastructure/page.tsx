@@ -1,12 +1,8 @@
-import {
-  PlaceholderPage,
-  placeholderMetadata,
-} from "@/components/page/PlaceholderPage";
+import { EnergyInfrastructurePage } from "@/components/verticals/EnergyInfrastructurePage";
+import { verticalMetadata } from "@/lib/verticals";
 
-const HREF = "/businesses/energy-infrastructure";
-
-export const metadata = placeholderMetadata(HREF);
+export const metadata = verticalMetadata("energy-infrastructure");
 
 export default function Page() {
-  return <PlaceholderPage href={HREF} />;
+  return <EnergyInfrastructurePage />;
 }
