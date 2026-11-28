@@ -31,9 +31,10 @@ export function ContactCTA() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-white/65">
-                Leasing a last-mile fleet, distributing EVs, hosting a charge
-                point or joining the channel — tell us which, and we will route
-                you to the team that owns it.
+                Moving goods on EVs, leasing assets, building charging
+                infrastructure, electrifying a specialised segment or connecting
+                a fleet — tell us which, and we will route you to the team that
+                owns it.
               </p>
             </Reveal>
           </div>

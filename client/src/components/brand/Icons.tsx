@@ -397,10 +397,9 @@ export const FileTextIcon = (p: IconProps) => (
 
 /** Icon lookup for the ecosystem / division sets. */
 export const DIVISION_ICONS = {
-  distribution: VehicleIcon,
-  leasing: LeasingIcon,
-  energy: BoltIcon,
-  lifecycle: ServiceIcon,
-  sourcing: CityIcon,
-  vzn: PulseIcon,
+  "ev-logistics": VehicleIcon,
+  "strategic-asset-leasing": LeasingIcon,
+  "energy-infrastructure": BoltIcon,
+  "niche-electrification": GearIcon,
+  "mobility-technology": MonitorIcon,
 } as const;

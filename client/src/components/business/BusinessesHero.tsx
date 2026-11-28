@@ -1,5 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { BUSINESSES_HERO } from "@/lib/businesses";
+import { VERTICALS } from "@/lib/verticals";
+import { ArrowRightIcon } from "@/components/brand/Icons";
 import { EnergyFlowLines } from "@/components/brand/EnergyFlowLines";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
@@ -8,7 +11,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { stagger } from "@/lib/utils";
 
-/** Businesses hero — intro, visual, and three stack pillars. */
+/** Businesses hero — intro, one photograph, and an index of the five verticals. */
 export function BusinessesHero() {
   return (
     <Section className="relative overflow-hidden border-b border-indigo-100 pt-32 pb-20 md:pt-40 md:pb-28">
@@ -24,7 +27,7 @@ export function BusinessesHero() {
           lede={BUSINESSES_HERO.lede}
         />
 
-        <div className="mt-12 flex flex-wrap gap-3">
+        <div className="mt-12 flex flex-wrap justify-center gap-3">
           {BUSINESSES_HERO.ctas.map((cta, i) => (
             <Reveal key={cta.href} delay={stagger(i, 0.04)}>
               <Button
@@ -48,38 +51,28 @@ export function BusinessesHero() {
               sizes="100vw"
               className="object-cover"
             />
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-linear-to-t from-indigo-950/85 via-indigo-950/25 to-transparent"
-            />
-            <p className="absolute bottom-0 left-0 max-w-lg p-6 font-display text-[clamp(1.25rem,1rem+1.2vw,1.85rem)] font-semibold leading-snug text-white md:p-10">
-              {BUSINESSES_HERO.image.overlay}
-            </p>
           </div>
         </Reveal>
 
-        <ul className="mt-8 grid gap-4 md:grid-cols-3 md:gap-5">
-          {BUSINESSES_HERO.pillars.map((pillar, i) => {
-            const Icon = pillar.icon;
-            return (
-              <Reveal as="li" key={pillar.title} delay={0.1 + stagger(i, 0.05)}>
-                <article className="flex h-full gap-4 border-t-2 border-green-500 bg-cloud px-5 py-6">
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-800">
-                    <Icon size={28} />
-                  </span>
-                  <div>
-                    <h2 className="font-display text-base font-semibold text-indigo-800">
-                      {pillar.title}
-                    </h2>
-                    <p className="mt-2 text-[14px] leading-relaxed text-slate">
-                      {pillar.copy}
-                    </p>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
-        </ul>
+        <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+          {VERTICALS.map((v, i) => (
+            <Reveal as="li" key={v.slug} delay={0.1 + stagger(i, 0.05)}>
+              <Link
+                href={v.href}
+                className="group flex h-full flex-col border-t-2 border-green-500 bg-cloud px-5 py-5 transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-0.5 hover:bg-indigo-100/70"
+              >
+                <span className="font-mono text-[11px] text-slate-400">{v.index}</span>
+                <span className="mt-4 font-display text-[15px] font-semibold leading-snug text-indigo-800">
+                  {v.name}
+                </span>
+                <ArrowRightIcon
+                  size={16}
+                  className="mt-4 text-green-700 transition-transform duration-200 group-hover:translate-x-1"
+                />
+              </Link>
+            </Reveal>
+          ))}
+        </ol>
       </Container>
     </Section>
   );
