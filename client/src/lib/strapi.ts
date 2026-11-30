@@ -48,12 +48,36 @@ async function listCollection<T>(
   return json.data ?? [];
 }
 
-function createPublished<T>(path: string, data: Record<string, unknown>) {
-  return strapiFetch<{ data: T }>(`${path}?status=published`, {
-    method: "POST",
-    cache: "no-store",
-    body: JSON.stringify({ data }),
-  });
+/** True when Strapi rejected the entry only because its slug is already taken. */
+function isDuplicateSlugError(err: unknown) {
+  if (!(err instanceof Error)) return false;
+  return /must be unique/i.test(err.message) && /"path":\s*\["slug"\]/.test(err.message);
+}
+
+function randomSuffix() {
+  return Math.random().toString(36).slice(2, 7);
+}
+
+/**
+ * Create and publish an entry. Titles can repeat (two "Annual report" files,
+ * say), but slugs must be unique in Strapi: when the slug is taken, retry with
+ * a short random suffix instead of failing the save.
+ */
+async function createPublished<T>(path: string, data: Record<string, unknown>) {
+  const baseSlug = typeof data.slug === "string" ? data.slug.replace(/-+$/, "") : "";
+
+  for (let attempt = 0; ; attempt += 1) {
+    const slug = attempt === 0 || !baseSlug ? data.slug : `${baseSlug}-${randomSuffix()}`;
+    try {
+      return await strapiFetch<{ data: T }>(`${path}?status=published`, {
+        method: "POST",
+        cache: "no-store",
+        body: JSON.stringify({ data: baseSlug ? { ...data, slug } : data }),
+      });
+    } catch (err) {
+      if (!baseSlug || attempt >= 4 || !isDuplicateSlugError(err)) throw err;
+    }
+  }
 }
 
 function updateDoc<T>(path: string, documentId: string, data: Record<string, unknown>) {
