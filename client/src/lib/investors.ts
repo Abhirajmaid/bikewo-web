@@ -116,9 +116,20 @@ export function investorStats(docs: InvestorDoc[]) {
 }
 
 export function slugifyInvestorTitle(title: string) {
-  return title
+  const slug = title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
     .slice(0, 80);
+  // A title with no letters or digits still needs a slug.
+  return slug || "document";
+}
+
+/**
+ * Permanent public link for an investor document: it is fixed by the entry's
+ * slug at creation and always serves the entry's current PDF, so it can be
+ * sent to investors and keeps working after the PDF is replaced.
+ */
+export function investorDocumentPath(id: string) {
+  return `/investors/documents/${encodeURIComponent(id)}.pdf`;
 }

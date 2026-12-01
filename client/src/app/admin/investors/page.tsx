@@ -9,10 +9,16 @@ import { RowActions } from "@/components/admin/RowActions";
 import { ToolbarButton } from "@/components/admin/Toolbar";
 import {
   INVESTOR_TYPES,
+  investorDocumentPath,
   slugifyInvestorTitle,
   type InvestorDoc,
   type InvestorType,
 } from "@/lib/investors";
+
+/** Full permanent link for an entry, on the address the admin is opened from. */
+function permanentLink(id: string) {
+  return `${window.location.origin}${investorDocumentPath(id)}`;
+}
 
 const emptyForm = {
   title: "",
@@ -33,6 +39,17 @@ export default function InvestorsAdminPage() {
   const [form, setForm] = useState(emptyForm);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  async function copyLink(id: string) {
+    try {
+      await navigator.clipboard.writeText(permanentLink(id));
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 2000);
+    } catch {
+      window.prompt("Copy this link", permanentLink(id));
+    }
+  }
 
   async function load() {
     setLoading(true);
@@ -233,6 +250,11 @@ export default function InvestorsAdminPage() {
                   <RowActions
                     actions={[
                       {
+                        label: copiedId === row.id ? "Link copied" : "Copy link",
+                        variant: "preview",
+                        onClick: () => void copyLink(row.id),
+                      },
+                      {
                         label: "Edit",
                         variant: "edit",
                         onClick: () => openEdit(row),
@@ -324,8 +346,37 @@ export default function InvestorsAdminPage() {
                 value={form.href}
                 onChange={(url) => setForm((f) => ({ ...f, href: url }))}
                 allowUrl
-                hint="Upload to the Railway bucket. You can save without a PDF and add it later."
+                hint="Upload to the Railway bucket. You can save without a PDF and add it later. Replacing the PDF later does not change the document's link."
               />
+              <div className="space-y-1.5">
+                <span className="block text-sm font-medium text-ink">Permanent link</span>
+                {editing ? (
+                  <>
+                    <div className="flex gap-2">
+                      <input
+                        readOnly
+                        value={permanentLink(editing.id)}
+                        onFocus={(e) => e.currentTarget.select()}
+                        className="min-w-0 flex-1 rounded-xl border border-mist bg-cloud px-3 py-2.5 text-xs text-slate"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => void copyLink(editing.id)}
+                        className="rounded-xl border border-mist px-3 text-sm font-medium text-ink hover:bg-cloud"
+                      >
+                        {copiedId === editing.id ? "Copied" : "Copy"}
+                      </button>
+                    </div>
+                    <p className="text-xs text-slate-400">
+                      Send this link to investors. It stays the same when you replace the PDF.
+                    </p>
+                  </>
+                ) : (
+                  <p className="text-xs text-slate-400">
+                    A permanent link is created when you save. Copy it from the list afterwards.
+                  </p>
+                )}
+              </div>
               <label className="flex items-center gap-2 text-sm text-ink">
                 <input
                   type="checkbox"
