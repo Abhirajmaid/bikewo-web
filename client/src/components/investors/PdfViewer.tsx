@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { CloseIcon, DownloadIcon } from "@/components/brand/Icons";
 import { ButtonEl } from "@/components/ui/Button";
-import type { InvestorDoc } from "@/lib/investors";
+import { investorDocumentPath, type InvestorDoc } from "@/lib/investors";
 
 export function PdfViewer({
   doc,
@@ -48,7 +48,7 @@ export function PdfViewer({
             {doc.title}
           </h2>
           <a
-            href={doc.href}
+            href={investorDocumentPath(doc.id)}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden h-10 items-center rounded-full px-4 font-display text-[13px] font-semibold text-indigo-800 transition-colors hover:bg-indigo-100 sm:inline-flex"
@@ -56,7 +56,7 @@ export function PdfViewer({
             Open in new tab
           </a>
           <a
-            href={doc.href}
+            href={investorDocumentPath(doc.id)}
             download
             target="_blank"
             rel="noopener noreferrer"

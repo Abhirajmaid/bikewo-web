@@ -164,7 +164,26 @@ export async function updateInvestorDocument(
     href: string;
   }>,
 ) {
-  return updateDoc<StrapiInvestor>("/api/investor-documents", documentId, input);
+  // The slug is the document's permanent link: never change it after creation.
+  const data: Record<string, unknown> = { ...input };
+  delete data.slug;
+  return updateDoc<StrapiInvestor>("/api/investor-documents", documentId, data);
+}
+
+/** One published investor document by slug (or documentId), or null. */
+export async function getInvestorDocumentBySlug(slug: string) {
+  const qs = new URLSearchParams({
+    "filters[slug][$eq]": slug,
+    "pagination[pageSize]": "1",
+    status: "published",
+    populate: "file",
+  });
+  const json = await strapiFetch<{ data: StrapiInvestor[] }>(
+    `/api/investor-documents?${qs}`,
+    { cache: "no-store" },
+  );
+  const row = json.data?.[0];
+  return row ? mapInvestorDoc(row) : null;
 }
 
 export async function deleteInvestorDocument(documentId: string) {
